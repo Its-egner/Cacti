@@ -1,5 +1,5 @@
 # Introducing the dockerfile
-FROM ubuntu:24.04 AS build
+FROM ubuntu:26.04 AS build
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -18,7 +18,7 @@ WORKDIR /root/
 RUN git clone -b 1.2.x https://github.com/Cacti/spine.git
 RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --force-missing --add-missing && autoconf && ./configure --enable-warnings && make clean && make && make install && cp /usr/local/spine/etc/spine.conf.dist /usr/local/spine/etc/spine.conf
 
-FROM ubuntu:24.04 AS final
+FROM ubuntu:26.04 AS final
 COPY --from=build /usr/local/spine/ /usr/local/spine/
 #COPY --from=build /usr/lib/x86_64-linux-gnu/libmariadb.so.3 /usr/lib/x86_64-linux-gnu/libmariadb.so.3
 
@@ -65,13 +65,11 @@ RUN apt update && \
                     php-json \
                     php-bcmath \
                     php-mbstring \
-                    php-opcache \
                     php-curl \
                     php-apcu \
                     php-pear \
                     php-net-socket \
                     php-intl \
-                    php-imap \
                     php-memcache \
                     php-pspell \
                     php-tidy \
@@ -81,8 +79,8 @@ RUN apt update && \
                     php-xml \
                     php-common \
                     php-ldap \
-		    php-sqlite3 \
-                    mysql-client \
+		                php-sqlite3 \
+                    mariadb-client \
                     rrdtool \
                     apache2 \
                     locales \
@@ -118,8 +116,8 @@ COPY supervisord.conf /etc/supervisord.conf
 COPY cacti-web.conf /etc/apache2/sites-available/000-default.conf
 
 
-RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.3 && \
-    a2enmod rewrite && \
+RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.5 && \
+    a2enmod rewrite && a2enmod ssl && \
     chmod 644 /etc/apache2/sites-available/000-default.conf
 
 COPY supervisord.conf /etc/supervisord.conf
@@ -127,4 +125,5 @@ ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 
 # expose tcp port
 EXPOSE 80/tcp
-
+EXPOSE 443/tcp
+EXPOSE 7070/tcp

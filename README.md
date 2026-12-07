@@ -1,3 +1,4 @@
+
 # Cacti
 ### Cacti Monitoring Docker Container
 
@@ -6,7 +7,7 @@ For help visit me at http://forum.its-egner.de
 At first clone Repo and change Directory 
 
 ```bash
-git clone https://github.com/Its-egner/Cacti.git
+git clone -b ubuntu_26.04 https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
@@ -39,3 +40,49 @@ cp -r /var/www/html/cacti/rra/ /yourpath/Cacti/cacti_rra/
 mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
+
+### Update to Ubuntu 26 and Mariadb 11
+
+Shutdown current Container
+
+```
+cd Cacti
+docker compose down
+cd ..
+```
+
+```
+mv Cacti/docker-compose.yml Cacti/docker-compose.bak
+mv Cacti Cacti-old
+git clone -b ubuntu_26.04 https://github.com/Its-egner/Cacti.git
+mv Cacti-old/cacti_db Cacti/
+mv Cacti-old/cacti_log Cacti/
+mv Cacti-old/cacti_plugins Cacti/
+mv Cacti-old/cacti_rra Cacti/
+
+Copy your Passwords from Cacti-old//docker-compose.bak to Cacti/docker-compose.yml
+cd Cacti
+```
+
+Edit docker-compose File, change Passwords! and bring Container up.
+```
+docker compose up -d
+```
+
+You can now use SSL connection to Container.
+
+Just edit this in docker-compose.yml
+
+```bash
+    ports:
+      - "7070:80"
+```
+
+to this 
+
+```bash
+    ports:
+      - "7070:443"
+```
+
+
