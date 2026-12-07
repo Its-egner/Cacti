@@ -62,7 +62,7 @@ cd ..
 ```
 mv Cacti/docker-compose.yml Cacti/docker-compose.bak
 mv Cacti Cacti-old
-git clone -b ubuntu_26.04 https://github.com/Its-egner/Cacti.git
+git clone https://github.com/Its-egner/Cacti.git
 mv Cacti-old/cacti_db Cacti/
 mv Cacti-old/cacti_log Cacti/
 mv Cacti-old/cacti_plugins Cacti/
