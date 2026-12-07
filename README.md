@@ -15,7 +15,7 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 At first clone Repo and change Directory 
 
 ```bash
-git clone https://github.com/Its-egner/Cacti.git
+git clone -b develop https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
@@ -47,34 +47,6 @@ If you want to migrate from nativ installation:
 cp -r /var/www/html/cacti/rra/ /yourpath/Cacti/cacti_rra/
 mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
-```
-
-### Update to Ubuntu 26
-
-Shutdown current Container
-
-```
-cd Cacti
-docker compose down
-cd ..
-```
-
-```
-mv Cacti/docker-compose.yml Cacti/docker-compose.bak
-mv Cacti Cacti-old
-git clone https://github.com/Its-egner/Cacti.git
-mv Cacti-old/cacti_db Cacti/
-mv Cacti-old/cacti_log Cacti/
-mv Cacti-old/cacti_plugins Cacti/
-mv Cacti-old/cacti_rra Cacti/
-
-Copy your Passwords from Cacti-old//docker-compose.bak to Cacti/docker-compose.yml
-cd Cacti
-```
-
-Edit docker-compose File, change Passwords! and bring Container up.
-```
-docker compose up -d
 ```
 
 You can now use SSL connection to Container.
