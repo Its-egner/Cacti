@@ -41,7 +41,7 @@ mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
 
-### Update to Ubuntu 26 and Mariadb 11
+### Update to Ubuntu 26
 
 Shutdown current Container
 
