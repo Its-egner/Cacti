@@ -13,9 +13,10 @@ RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && \
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
+ENV COMPOSER_ALLOW_SUPERUS=1
 
 WORKDIR /root/
-RUN git clone -b 1.2.x https://github.com/Cacti/spine.git
+RUN git clone -b develop https://github.com/Cacti/spine.git
 RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --force-missing --add-missing && autoconf && ./configure --enable-warnings && make clean && make && make install && cp /usr/local/spine/etc/spine.conf.dist /usr/local/spine/etc/spine.conf
 
 FROM ubuntu:26.04 AS final
@@ -79,7 +80,10 @@ RUN apt update && \
                     php-xml \
                     php-common \
                     php-ldap \
-		            php-sqlite3 \
+                    php-sqlite3 \
+                    composer \
+                    nodejs \
+                    npm \
                     mariadb-client \
                     rrdtool \
                     apache2 \
@@ -106,7 +110,11 @@ RUN rm -f /etc/apache2/sites-available/* \
     mkdir /var/log/apache2
 
 WORKDIR /var/www/html
-RUN git clone -b 1.2.x https://github.com/Cacti/cacti.git && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+
+RUN git clone -b develop https://github.com/Cacti/cacti.git
+RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+
+RUN cd /var/www/html/cacti && composer install && npm install
 
 COPY init-db.sh /var/www/html/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
