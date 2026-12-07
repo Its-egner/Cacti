@@ -6,6 +6,12 @@ For help visit me at http://forum.its-egner.de
 
 Pre Built Images here: https://hub.docker.com/u/itsegner
 
+### News
+
+Updated to Ubuntu 26 and added HTTPS Support for self signed certificate
+
+### Installation
+
 At first clone Repo and change Directory 
 
 ```bash
