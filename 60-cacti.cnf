@@ -10,6 +10,7 @@ tmp_table_size=128M
 #sort_buffer_size=-128M
 innodb_buffer_pool_size=1950M
 innodb_flush_log_at_timeout=3
+innodb_flush_neighbors=0
 innodb_read_io_threads=32
 innodb_write_io_threads=16
 innodb_io_capacity=5000
