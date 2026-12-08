@@ -112,7 +112,7 @@ RUN rm -f /etc/apache2/sites-available/* \
 WORKDIR /var/www/html
 
 RUN git clone -b develop https://github.com/Cacti/cacti.git
-RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php && cp /var/www/html/cacti/.htaccess.dist /var/www/html/cacti/.htaccess
 
 RUN cd /var/www/html/cacti && composer install && npm install
 
