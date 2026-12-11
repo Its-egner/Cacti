@@ -8,7 +8,7 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 
 ### News
 
-> 11.12.2026 Image also tested on arm with Debian 13
+> 11.12.2026 Build also tested on arm with Debian 13
 
 > 07.12.2026: Updated to Ubuntu 26 and added HTTPS Support for self signed certificate
 
