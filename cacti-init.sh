@@ -27,13 +27,13 @@ DB_Pass	$CACTI_DB_PASS" >> $sconfig
 
 echo -e "
 date.timezone = $TZ
-memory_limit = 512M
+memory_limit = 800M
 max_execution_time = 60
 " >> /etc/php/*/apache2/php.ini
 
 echo -e "
 date.timezone = $TZ
-memory_limit = 512M
+memory_limit = 800M
 max_execution_time = 60
 " >> /etc/php/*/cli/php.ini
 
