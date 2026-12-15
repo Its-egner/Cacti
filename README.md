@@ -27,7 +27,7 @@ docker compose up -d
 ```
 Container will build and start
 
-Do Database initialisation with
+Do Database initialisation and enter your MySql root Password from compose file
 ```
 docker exec -ti cacti_app bash /var/www/html/init-db.sh
 ```
