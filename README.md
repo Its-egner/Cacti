@@ -27,10 +27,6 @@ docker compose up -d
 ```
 Container will build and start
 
-Chown the Files to
-```
-chown 33:33 cacti_log/ cacti_plugins/ cacti_rra/
-```
 Do Database initialisation with
 ```
 docker exec -ti cacti_app bash /var/www/html/init-db.sh
