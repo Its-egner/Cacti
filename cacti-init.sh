@@ -40,6 +40,10 @@ max_execution_time = 60
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
+chown -R 33:33 /var/www/html/cacti/rra
+chown -R 33:33 /var/www/html/cacti/plugins
+chown -R 33:33 /var/www/html/cacti/log
+
 grepport70=$(grep -c 7070 /etc/apache2/ports.conf)
 if [ $grepport70 -eq "0" ]; then
      sed -i 's/Listen 80/Listen 80\nListen 7070/g' /etc/apache2/ports.conf
