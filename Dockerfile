@@ -25,7 +25,7 @@ COPY --from=build /usr/local/spine/ /usr/local/spine/
 RUN chown root /usr/local/spine/bin/spine && chmod u+s /usr/local/spine/bin/spine
 
 LABEL maintainer="admin@its-egner.de"
-LABEL version="1.3"
+LABEL version="1.2.32"
 LABEL description="Docker container for Cacti Monitoring"
 
 # set environment variables
