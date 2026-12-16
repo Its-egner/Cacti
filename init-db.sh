@@ -1,7 +1,7 @@
 echo "Enter mysql Root Password for Setting up Database"
 read -p "Enter Root Password: " mysqlroot
 
-checkdb=$(mysql -u root -p$mysqlroot -h $CACTI_DB_HOST -e "SHOW TABLES FROM $CACTI_DB_NAME;" | grep -c version)
+checkdb=$(mysql -u root -p$mysqlroot -h $CACTI_DB_HOST -e "SHOW TABLES FROM $CACTI_DB_NAME;" | grep "^.*$" -c)
 
 if [ $checkdb == "0" ];then
 
