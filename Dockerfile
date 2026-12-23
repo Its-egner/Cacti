@@ -50,6 +50,7 @@ RUN apt update && \
                     supervisor \
                     curl \
                     wget \
+					unzip \
                     vim \
 					vim-tiny \
                     snmp \
@@ -57,7 +58,7 @@ RUN apt update && \
                     iproute2 \
                     iputils-ping \
                     fping \
-                    git \
+                    #git \
                     libapache2-mod-php \
                     php-cli \
                     php-mysql \
@@ -106,7 +107,9 @@ RUN rm -f /etc/apache2/sites-available/* \
     mkdir /var/log/apache2
 
 WORKDIR /var/www/html
-RUN git clone -b 1.2.x https://github.com/Cacti/cacti.git && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+#RUN git clone -b 1.2.x https://github.com/Cacti/cacti.git && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+
+RUN wget https://github.com/Cacti/cacti/archive/refs/heads/1.2.x.zip && unzip 1.2.x.zip && mv cacti-1.2.x cacti && rm -f 1.2.x.zip  && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
 
 COPY init-db.sh /var/www/html/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
