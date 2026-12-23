@@ -21,7 +21,6 @@ RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --
 
 FROM ubuntu:26.04 AS final
 COPY --from=build /usr/local/spine/ /usr/local/spine/
-#COPY --from=build /usr/lib/x86_64-linux-gnu/libmariadb.so.3 /usr/lib/x86_64-linux-gnu/libmariadb.so.3
 
 RUN chown root /usr/local/spine/bin/spine && chmod u+s /usr/local/spine/bin/spine
 
