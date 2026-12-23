@@ -119,6 +119,7 @@ RUN cd /var/www/html/cacti && composer install && npm install
 
 COPY init-db.sh /var/www/html/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
+COPY bashrc /root/.bashrc
 COPY timezone.sql  /var/www/html/cacti/timezone.sql
 COPY cacti-cron.conf  /etc/cron.d/cacti-poller
 COPY supervisord.conf /etc/supervisord.conf
