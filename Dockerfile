@@ -59,29 +59,19 @@ RUN apt update && \
                     iproute2 \
                     iputils-ping \
                     fping \
-                    #git \
                     libapache2-mod-php \
                     php-cli \
-                    php-mysql \
-                    php-gd \
-                    php-json \
-                    php-bcmath \
-                    php-mbstring \
-                    php-curl \
-                    php-apcu \
-                    php-pear \
-                    php-net-socket \
-                    php-intl \
-                    php-memcache \
-                    php-pspell \
-                    php-tidy \
-                    php-xmlrpc \
+ 		 		    php-mysql \
                     php-snmp \
-                    php-gmp \
                     php-xml \
-                    php-common \
-                    php-ldap \
-                    php-sqlite3 \
+		        	php-mbstring \
+		  			php-gd \
+		    		php-gmp \
+		    		php-zip \
+		    		php-ldap \
+		    		php-intl \
+		    		php-curl \
+		   			php-sqlite3 \
                     composer \
                     nodejs \
                     npm \
