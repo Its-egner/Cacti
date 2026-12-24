@@ -115,7 +115,8 @@ WORKDIR /var/www/html
 #RUN git clone -b develop https://github.com/Cacti/cacti.git
 #RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
 
-RUN wget https://github.com/Cacti/cacti/archive/refs/heads/develop.zip && unzip develop.zip && mv cacti-develop cacti && rm -f develop.zip  && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+RUN wget https://github.com/Cacti/cacti/archive/refs/heads/develop.zip && unzip develop.zip && mv cacti-develop cacti && rm -f develop.zip
+RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
 
 RUN cd /var/www/html/cacti && composer install && npm install
 
