@@ -15,7 +15,7 @@ ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
 
 WORKDIR /root/
-RUN git clone -b 1.2.x https://github.com/Cacti/spine.git
+RUN git clone -b 1.2.x --depth https://github.com/Cacti/spine.git
 RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --force-missing --add-missing && autoconf && ./configure --enable-warnings && make clean && make && make install && cp /usr/local/spine/etc/spine.conf.dist /usr/local/spine/etc/spine.conf
 
 FROM ubuntu:26.04 AS final
