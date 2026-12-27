@@ -5,40 +5,55 @@ services:
     container_name: cacti_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: cacti
-      MYSQL_USER: cacti
-      MYSQL_PASSWORD: changeme
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE}
+      MYSQL_USER: ${CUSER}
+      MYSQL_PASSWORD: ${PASSWORD}
       MYSQL_INITDB_SKIP_TZINFO: 0
-      TZ: Europe/Berlin
+      TZ: ${TIMEZONE}
     volumes:
       - ./cacti_db:/var/lib/mysql
       - ./60-cacti.cnf:/etc/mysql/mariadb.conf.d/60-cacti.cnf
-  cacti:
-    #image: itsegner/cacti:latest
-#    image: itsegner/cacti-develop:latest
-    build: .
+
+  cacti-app:
+    build:
+       context: .
+       dockerfile: Dockerfile-App
     container_name: cacti_app
     restart: unless-stopped
     ports:
-#      - "7071:80"
-#      - "7072:443"
       - "7070:7070" # HTTPS Coustom Port
     environment:
-      CACTI_DB_HOST: "db"
-      CACTI_DB_NAME: "cacti"
-      CACTI_DB_USER: "cacti"
-      CACTI_DB_PASS: "changeme"
-      TZ: Europe/Berlin
+      CACTI_DB_HOST: ${HOST}
+      CACTI_DB_NAME: ${DATABASE}
+      CACTI_DB_USER: ${CUSER}
+      CACTI_DB_PASS: ${PASSWORD}
+      TZ: ${TIMEZONE}
     depends_on:
       - db
     volumes:
-      - ./cacti_rra:/var/www/html/cacti/rra
-      - ./cacti_plugins:/var/www/html/cacti/plugins
-      - ./cacti_log:/var/www/html/cacti/log
+      - ./cacti_files:/var/www/html/cacti
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:"]
       interval: 5s
       timeout: 3s
       retries: 5
       start_period: 10s
+
+  cacti-poller:
+    build:
+       context: .
+       dockerfile: Dockerfile-Poller
+    container_name: cacti_poller
+    restart: unless-stopped
+    environment:
+      CACTI_DB_HOST: ${HOST}
+      CACTI_DB_NAME: ${DATABASE}
+      CACTI_DB_USER: ${CUSER}
+      CACTI_DB_PASS: ${PASSWORD}
+      TZ: ${TIMEZONE}
+    depends_on:
+      - db
+      - cacti-app
+    volumes:
+      - ./cacti_files:/var/www/html/cacti

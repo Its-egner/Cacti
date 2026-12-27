@@ -1,6 +1,11 @@
 config=/var/www/html/cacti/include/config.php
 sconfig=/usr/local/spine/etc/spine.conf
 
+if [ ! -f $config ]; then
+        mv cacti-1.2.x/* cacti && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
+	rm -rf /var/www/html/cacti-1.2.x
+fi
+
 sed -i '/database_default/d' $config
 sed -i '/database_hostname/d' $config
 sed -i '/database_username/d' $config
@@ -40,9 +45,10 @@ max_execution_time = 60
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
-chown -R 33:33 /var/www/html/cacti/rra
-chown -R 33:33 /var/www/html/cacti/plugins
-chown -R 33:33 /var/www/html/cacti/log
+#chown -R 33:33 /var/www/html/cacti/rra
+#chown -R 33:33 /var/www/html/cacti/plugins
+#chown -R 33:33 /var/www/html/cacti/log
+
 
 grepport70=$(grep -c 7070 /etc/apache2/ports.conf)
 if [ $grepport70 -eq "0" ]; then
