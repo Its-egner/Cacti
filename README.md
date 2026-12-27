@@ -8,6 +8,8 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 
 ### News
 
+> 27.12.2026 Just testing how its running on alpine.
+
 > 07.12.2026: Updated to Ubuntu 26 and added HTTPS Support for self signed certificate
 
 ### Installation
