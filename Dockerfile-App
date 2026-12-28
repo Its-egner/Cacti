@@ -88,7 +88,6 @@ RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod
     a2enmod rewrite && a2enmod ssl && \
     chmod 644 /etc/apache2/sites-available/000-default.conf
 
-COPY supervisord.conf /etc/supervisord.conf
 ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 
 # expose tcp port
