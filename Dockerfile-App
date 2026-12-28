@@ -84,7 +84,7 @@ COPY supervisord-app.conf /etc/supervisord.conf
 COPY cacti-web.conf /etc/apache2/sites-available/000-default.conf
 
 
-RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql &&    a2enmod php8.5 && \
+RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql &&    a2enmod php8.5 && \
     a2enmod rewrite && a2enmod ssl && \
     chmod 644 /etc/apache2/sites-available/000-default.conf
 
