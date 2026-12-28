@@ -42,7 +42,7 @@ ENV CACTI_DB_NAME=$CACTI_DB_NAME
 
 # update & install base packages
 RUN apk upgrade --no-cache && \
-    apk add supervisor vim sudo net-snmp iproute2 iputils-ping php-cli php-pdo_mysql php-snmp net-snmp-tools php-sockets php-posix php-pcntl php85-ctype rrdtool
+    apk add supervisor vim sudo net-snmp iproute2 iputils-ping php-cli php-pdo_mysql php-snmp net-snmp-tools php-sockets php-posix php-pcntl php85-ctype mariadb-connector-c rrdtool
 
 #RUN deluser www-data
 #RUN addgroup -S -g 33 www-data 
