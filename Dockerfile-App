@@ -44,9 +44,7 @@ COPY supervisord-app.conf /etc/supervisord.conf
 COPY cacti-web.conf /etc/apache2/conf.d/cacti-web.conf
 
 
-RUN chmod 700 /root/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql &&    a2enmod php8.5 && \
-    a2enmod rewrite && a2enmod ssl && \
-    chmod 644 /etc/apache2/conf.d/cacti-web.conf
+RUN chmod 700 /root/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql && chmod 644 /etc/apache2/conf.d/cacti-web.conf
 
 ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 
