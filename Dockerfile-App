@@ -30,7 +30,7 @@ ENV LC_ALL=en_US.UTF-8
 RUN mkdir -p /var/www/html
 WORKDIR /var/www/html
 
-RUN adduser -S -D -u 82 www-data && addgroup www-data www-data
+RUN adduser -S -D -G www-data -u 82 www-data
 
 RUN wget https://github.com/Cacti/cacti/archive/refs/heads/1.2.x.zip && unzip 1.2.x.zip && rm -f 1.2.x.zip
 
