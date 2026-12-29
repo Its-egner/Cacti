@@ -40,6 +40,7 @@ chown -R 82:82 /var/www/html/cacti/log
 
 sed -i 's/User apache/User www-data/g' /etc/apache2/httpd.conf
 sed -i 's/Group apache/Group www-data/g' /etc/apache2/httpd.conf
+sed -i 's/#LoadModule rewrite/LoadModule rewrite/g' /etc/apache2/httpd.conf
 
 grepport70=$(grep -c 7070 /etc/apache2/httpd.conf)
 if [ $grepport70 -eq "0" ]; then
