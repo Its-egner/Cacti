@@ -27,6 +27,7 @@ ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en  
 ENV LC_ALL=en_US.UTF-8  
 
+RUN mkdir -p /var/www/html
 WORKDIR /var/www/html
 
 RUN adduser -S -D -u 82 www-data && addgroup www-data www-data
@@ -35,17 +36,17 @@ RUN wget https://github.com/Cacti/cacti/archive/refs/heads/1.2.x.zip && unzip 1.
 
 RUN mkdir -p /usr/local/spine/bin/ && mkdir -p /usr/local/spine/etc/ && touch /usr/local/spine/etc/spine.conf && touch /usr/local/spine/bin/spine && chmod 755 /usr/local/spine/bin/spine
 
-COPY init-db.sh /var/www/html/init-db.sh
+COPY init-db.sh /root/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
 COPY bashrc /root/.bashrc
 COPY timezone.sql  /root/timezone.sql
 COPY supervisord-app.conf /etc/supervisord.conf
-COPY cacti-web.conf /etc/apache2/sites-available/000-default.conf
+COPY cacti-web.conf /etc/apache2/conf.d/cacti-web.conf
 
 
-RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql &&    a2enmod php8.5 && \
+RUN chmod 700 /root/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql &&    a2enmod php8.5 && \
     a2enmod rewrite && a2enmod ssl && \
-    chmod 644 /etc/apache2/sites-available/000-default.conf
+    chmod 644 /etc/apache2/conf.d/cacti-web.conf
 
 ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 
