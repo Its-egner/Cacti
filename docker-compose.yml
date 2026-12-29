@@ -18,7 +18,7 @@ services:
   cacti-app:
     build:
        context: .
-       dockerfile: Dockerfile-App
+       dockerfile: Dockerfile
     container_name: cacti_app
     restart: unless-stopped
     ports:
@@ -32,7 +32,9 @@ services:
     depends_on:
       - db
     volumes:
-      - ./cacti_files:/var/www/html/cacti
+      - ./cacti_rra:/var/www/html/cacti/rra
+      - ./cacti_plugins:/var/www/html/cacti/plugins
+      - ./cacti_log:/var/www/html/cacti/log
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:"]
       interval: 5s
@@ -40,20 +42,3 @@ services:
       retries: 5
       start_period: 10s
 
-  cacti-poller:
-    build:
-       context: .
-       dockerfile: Dockerfile-Poller
-    container_name: cacti_poller
-    restart: unless-stopped
-    environment:
-      CACTI_DB_HOST: ${HOST}
-      CACTI_DB_NAME: ${DATABASE}
-      CACTI_DB_USER: ${CUSER}
-      CACTI_DB_PASS: ${PASSWORD}
-      TZ: ${TIMEZONE}
-    depends_on:
-      - db
-      - cacti-app
-    volumes:
-      - ./cacti_files:/var/www/html/cacti
