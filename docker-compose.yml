@@ -14,7 +14,13 @@ services:
     volumes:
       - ./cacti_db:/var/lib/mysql
       - ./60-cacti.cnf:/etc/mysql/mariadb.conf.d/60-cacti.cnf
-
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      
   cacti-app:
     build:
        context: .
