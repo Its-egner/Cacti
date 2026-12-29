@@ -17,7 +17,7 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 At first clone Repo and change Directory 
 
 ```bash
-git clone -b alpine-poller https://github.com/Its-egner/Cacti.git
+git clone -b cacti-alpine https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
@@ -29,7 +29,7 @@ Container will build and start
 
 Do Database initialisation with
 ```
-docker exec -ti cacti_app bash /var/www/html/init-db.sh
+docker exec -ti cacti_app bash /root/init-db.sh
 ```
 visit cacti <your_IP>:7070/cacti
 
