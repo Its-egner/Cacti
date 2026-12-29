@@ -17,6 +17,8 @@ COPY --from=build /usr/local/spine/ /usr/local/spine/
 
 RUN chown root /usr/local/spine/bin/spine && chmod u+s /usr/local/spine/bin/spine
 
+RUN adduser -S -D -G www-data -u 82 www-data
+
 LABEL maintainer="admin@its-egner.de"
 LABEL version="1.2.32"
 LABEL description="Docker container for Cacti Monitoring"
@@ -42,10 +44,7 @@ ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en  
 ENV LC_ALL=en_US.UTF-8  
 
-RUN rm -f /etc/supervisord/conf.d/
-
 WORKDIR /var/www/html
-#RUN git clone -b 1.2.x https://github.com/Cacti/cacti.git && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
 
 COPY cacti-poller.sh /root/cacti-init.sh
 COPY bashrc /root/.bashrc
