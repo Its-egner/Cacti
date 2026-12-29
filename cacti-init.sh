@@ -34,6 +34,10 @@ max_execution_time = 60
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
+chown -R 82:82 /var/www/html/cacti/rra
+chown -R 82:82 /var/www/html/cacti/plugins
+chown -R 82:82 /var/www/html/cacti/log
+
 sed -i 's/User apache/User www-data/g' /etc/apache2/httpd.conf
 sed -i 's/Group apache/Group www-data/g' /etc/apache2/httpd.conf
 
