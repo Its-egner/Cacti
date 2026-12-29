@@ -1,11 +1,6 @@
 config=/var/www/html/cacti/include/config.php
 sconfig=/usr/local/spine/etc/spine.conf
 
-if [ ! -f $config ]; then
-        mv cacti-1.2.x/* cacti && chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/include/config.php.dist /var/www/html/cacti/include/config.php
-	rm -rf /var/www/html/cacti-1.2.x
-fi
-
 sed -i '/database_default/d' $config
 sed -i '/database_hostname/d' $config
 sed -i '/database_username/d' $config
@@ -34,7 +29,7 @@ echo -e "
 date.timezone = $TZ
 memory_limit = 512M
 max_execution_time = 60
-" >> /etc/php*/php.ini
+" >> /etc/php85/php.ini
 
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
