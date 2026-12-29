@@ -34,25 +34,17 @@ echo -e "
 date.timezone = $TZ
 memory_limit = 512M
 max_execution_time = 60
-" >> /etc/php/*/apache2/php.ini
-
-echo -e "
-date.timezone = $TZ
-memory_limit = 512M
-max_execution_time = 60
-" >> /etc/php/*/cli/php.ini
+" >> /etc/php*/php.ini
 
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
-#chown -R 33:33 /var/www/html/cacti/rra
-#chown -R 33:33 /var/www/html/cacti/plugins
-#chown -R 33:33 /var/www/html/cacti/log
+sed -i 's/User apache/User www-data/g' /etc/apache2/httpd.conf
+sed -i 's/Group apache/Group www-data/g' /etc/apache2/httpd.conf
 
-
-grepport70=$(grep -c 7070 /etc/apache2/ports.conf)
+grepport70=$(grep -c 7070 /etc/apache2/httpd.conf)
 if [ $grepport70 -eq "0" ]; then
-     sed -i 's/Listen 80/Listen 80\nListen 7070/g' /etc/apache2/ports.conf
+     sed -i 's/Listen 80/Listen 80\nListen 7070/g' /etc/apache2/httpd.conf
 fi
 
 if [ ! -f /root/cert.pem ]; then
