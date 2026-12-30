@@ -8,6 +8,8 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 
 ### News
 
+> 30.12.2026 Its running but Just with spine poller
+
 > 27.12.2026 Just testing how its running on alpine.
 
 > 07.12.2026: added HTTPS Support for self signed certificate
