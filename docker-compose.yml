@@ -5,12 +5,12 @@ services:
     container_name: cacti_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: cacti
-      MYSQL_USER: cacti
-      MYSQL_PASSWORD: changeme
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE}
+      MYSQL_USER: ${CUSER}
+      MYSQL_PASSWORD: ${PASSWORD}
       MYSQL_INITDB_SKIP_TZINFO: 0
-      TZ: Europe/Berlin
+      TZ: ${TIMEZONE}
     volumes:
       - ./cacti_db:/var/lib/mysql
       - ./60-cacti.cnf:/etc/mysql/mariadb.conf.d/60-cacti.cnf
@@ -23,7 +23,7 @@ services:
   
   cacti:
     #image: itsegner/cacti:latest
-#    image: itsegner/cacti-develop:latest
+    #image: itsegner/cacti-develop:latest
     build: .
     container_name: cacti_app
     restart: unless-stopped
@@ -32,11 +32,11 @@ services:
 #      - "7072:443"
       - "7070:7070" # HTTPS Coustom Port
     environment:
-      CACTI_DB_HOST: "db"
-      CACTI_DB_NAME: "cacti"
-      CACTI_DB_USER: "cacti"
-      CACTI_DB_PASS: "changeme"
-      TZ: Europe/Berlin
+      CACTI_DB_HOST: ${HOST}
+      CACTI_DB_NAME: ${DATABASE}
+      CACTI_DB_USER: ${CUSER}
+      CACTI_DB_PASS: ${PASSWORD}
+      TZ: ${TIMEZONE}
     depends_on:
       - db
     volumes:
