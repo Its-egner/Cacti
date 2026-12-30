@@ -34,6 +34,8 @@ ENV CACTI_DB_USER=$CACTI_DB_USER
 ENV CACTI_DB_PASS=$CACTI_DB_PASS
 ENV CACTI_DB_NAME=$CACTI_DB_NAME
 
+ENV ENV=/root/.bashrc
+
 # update & install base packages
 RUN apk upgrade --no-cache && \
     apk add supervisor curl wget unzip vim net-snmp sudo net-snmp iproute2 fping iputils-ping mariadb-client php-apache2 php-cli php-pdo_mysql php-snmp net-snmp-tools php-sockets php-posix php-pcntl php-ctype rrdtool php-json apache2 php-snmp php-xml php-mbstring php-gd php-gmp php-zip php-ldap php-intl php-curl php-sqlite3 php-session php-simplexml php-gettext mariadb-connector-c apache2-ssl
@@ -54,7 +56,7 @@ RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/inc
 
 COPY init-db.sh /root/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
-#COPY bashrc /root/.bashrc
+COPY bashrc /root/.bashrc
 COPY timezone.sql  /root/timezone.sql
 COPY supervisord.conf /etc/supervisord.conf
 COPY cacti-cron.conf  /etc/crontabs/root
