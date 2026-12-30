@@ -10,7 +10,8 @@ ENV LC_ALL=en_US.UTF-8
 
 WORKDIR /root/
 RUN git clone -b 1.2.x --depth 1 https://github.com/Cacti/spine.git
-RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --force-missing --add-missing && autoconf && ./configure --enable-warnings && make clean && make && make install && cp /usr/local/spine/etc/spine.conf.dist /usr/local/spine/etc/spine.conf
+RUN cd /root/spine && libtoolize --force && aclocal && autoheader && automake --force-missing --add-missing && autoconf && \
+    ./configure --enable-warnings && make clean && make && make install && cp /usr/local/spine/etc/spine.conf.dist /usr/local/spine/etc/spine.conf
 
 FROM alpine AS final
 COPY --from=build /usr/local/spine/ /usr/local/spine/
@@ -38,7 +39,45 @@ ENV ENV=/root/.bashrc
 
 # update & install base packages
 RUN apk upgrade --no-cache && \
-    apk add supervisor curl wget unzip vim net-snmp sudo net-snmp iproute2 fping iputils-ping mariadb-client php-apache2 php-cli php-pdo_mysql php-snmp net-snmp-tools php-sockets php-posix php-pcntl php-ctype rrdtool php-json apache2 php-snmp php-xml php-mbstring php-gd php-gmp php-zip php-ldap php-intl php-curl php-sqlite3 php-session php-simplexml php-gettext mariadb-connector-c apache2-ssl
+    apk add supervisor \
+	curl \
+	wget \
+	unzip \
+	vim \
+	net-snmp \
+	net-snmp-tools \
+	sudo \
+	iproute2 \
+	fping \
+	iputils-ping \
+	mariadb-client \
+	php-apache2 \
+	php-cli \
+	php-pdo_mysql \
+	php-snmp \
+	php-sockets \
+	php-posix \
+	php-pcntl \
+	php-ctype \
+	php-json \
+	php-snmp \
+	php-xml \
+	php-mbstring \
+	php-gd \
+	php-gmp \
+	php-zip \
+	php-ldap \
+	php-intl \
+	php-curl \
+	php-sqlite3 \
+	php-pdo_sqlite \
+	php-session \
+	php-simplexml \
+	php-gettext \
+	mariadb-connector-c \
+	apache2 \
+	apache2-ssl \
+	rrdtool
 
 # Set the locale
 
