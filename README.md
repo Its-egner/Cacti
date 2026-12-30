@@ -21,7 +21,7 @@ git clone https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
-Edit docker-compose File, change Passwords! and bring Container up.
+Edit .env File, change Passwords! and bring Container up.
 ```
 docker compose up -d
 ```
