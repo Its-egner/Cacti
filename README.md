@@ -17,7 +17,7 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 At first clone Repo and change Directory 
 
 ```bash
-git clone -b cacti-alpine https://github.com/Its-egner/Cacti.git
+git clone -b alpine-apache https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
