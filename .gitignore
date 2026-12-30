@@ -1,0 +1,5 @@
+.env
+cacti_db
+cacti_log
+cacti_plugins
+cacti_rra
