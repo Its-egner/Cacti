@@ -49,7 +49,7 @@ mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
 
-## Install Syslog to Cacti
+### Install Syslog to Cacti
 
 ```bash
 cd cacti_plugins
@@ -76,7 +76,7 @@ Enter your Database Info in config.php, should look like this:
         $syslogdb_ssl_ca   = '';
 ```
 
-You can now use SSL connection to Container.
+### You can now use SSL connection to Container.
 
 Just edit this in docker-compose.yml
 
