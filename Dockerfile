@@ -53,6 +53,7 @@ RUN apt update && \
 					unzip \
                     vim \
 					vim-tiny \
+					sudo \
                     snmp \
                     openssl \
                     iproute2 \
