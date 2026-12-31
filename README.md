@@ -71,12 +71,14 @@ docker compose up -d
 
 You can now install the following Plugins easy with Script
 
-Plugin	        Used for	
-THold	        Graph based Fault Management
-Syslog	        Log based Fault Management
-MacTrack	Device Tracking and notification
-Intropage	Dashboarding of the main Cacti console page
-Router Configs	Router backup and compare functions
+| Plugin | Used for |
+| --- | --- |
+| Plugin |	        Used for	|
+| THold	  |      Graph based Fault Management |
+| Syslog|	        Log based Fault Management |
+| MacTrack|	Device Tracking and notification |
+| Intropage|	Dashboarding of the main Cacti console page |
+| Router Configs|	Router backup and compare functions |
 
 ```bash
 docker exec -ti cacti_app bash /root/install-plugins.sh
