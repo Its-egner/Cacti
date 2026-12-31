@@ -82,21 +82,10 @@ You can now install the following Plugins easy with Script
 ```bash
 docker exec -ti cacti_app bash /root/install-plugins.sh
 ```
-
-Enter your Database Info in config.php, should look like this:
+### Also you can upgrade Plugins if you just run the script
 
 ```bash
-        $syslogdb_type     = 'mysql';
-        $syslogdb_default  = 'syslog';
-        $syslogdb_hostname = 'db';
-        $syslogdb_username = 'cacti';
-        $syslogdb_password = 'changeme';
-        $syslogdb_port     = 3306;
-        $syslogdb_retries  = 5;
-        $syslogdb_ssl      = false;
-        $syslogdb_ssl_key  = '';
-        $syslogdb_ssl_cert = '';
-        $syslogdb_ssl_ca   = '';
+docker exec -ti cacti_app bash /root/install-plugins.sh
 ```
 
 ### You can now use SSL connection to Container.
