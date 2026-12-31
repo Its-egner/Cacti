@@ -52,6 +52,7 @@ RUN apt update && \
                     curl \
                     wget \
                     unzip \
+					sudo \
                     vim \
                     vim-tiny \
                     snmp \
