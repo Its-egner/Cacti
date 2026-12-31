@@ -82,11 +82,7 @@ You can now install the following Plugins easy with Script
 ```bash
 docker exec -ti cacti_app bash /root/install-plugins.sh
 ```
-### Also you can upgrade Plugins if you just run the script
-
-```bash
-docker exec -ti cacti_app bash /root/install-plugins.sh
-```
+### Also you can upgrade Plugins if you just run the script again
 
 ### You can now use SSL connection to Container.
 
