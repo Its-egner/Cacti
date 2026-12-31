@@ -67,15 +67,19 @@ Finally update the Container
 docker compose up -d
 ```
 
-### Install Syslog to Cacti
+### Install Plugins to Cacti
+
+You can now install the following Plugins easy with Script
+
+Plugin	        Used for	
+THold	        Graph based Fault Management
+Syslog	        Log based Fault Management
+MacTrack	Device Tracking and notification
+Intropage	Dashboarding of the main Cacti console page
+Router Configs	Router backup and compare functions
 
 ```bash
-cd cacti_plugins
-git clone -b develop --depth 1 https://github.com/Cacti/plugin_syslog.git
-cp plugin_syslog/config.php.dist plugin_syslog/config.php
-mv plugin_syslog syslog
-chown -R 33:33 syslog
-vi syslog/config.php
+docker exec -ti cacti_app bash /root/install-plugins.sh
 ```
 
 Enter your Database Info in config.php, should look like this:
