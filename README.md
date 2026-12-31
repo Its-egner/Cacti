@@ -8,6 +8,8 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 
 ### News
 
+> 31.12.2026 added Syslog Support, see below
+
 > 11.12.2026 Build also tested on arm with Debian 13.
 
 > 07.12.2026: Updated to Ubuntu 26 and added HTTPS Support for self signed certificate.
@@ -45,6 +47,33 @@ If you want to migrate from nativ installation:
 cp -r /var/www/html/cacti/rra/ /yourpath/Cacti/cacti_rra/
 mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
+```
+
+## Install Syslog to Cacti
+
+```bash
+cd cacti_plugins
+git clone -b develop --depth 1 https://github.com/Cacti/plugin_syslog.git
+cp plugin_syslog/config.php.dist plugin_syslog/config.php
+mv plugin_syslog syslog
+chown -R 33:33 syslog
+vi syslog/config.php
+```
+
+Enter your Database Info in config.php, should look like this:
+
+```bash
+        $syslogdb_type     = 'mysql';
+        $syslogdb_default  = 'syslog';
+        $syslogdb_hostname = 'db';
+        $syslogdb_username = 'cacti';
+        $syslogdb_password = 'changeme';
+        $syslogdb_port     = 3306;
+        $syslogdb_retries  = 5;
+        $syslogdb_ssl      = false;
+        $syslogdb_ssl_key  = '';
+        $syslogdb_ssl_cert = '';
+        $syslogdb_ssl_ca   = '';
 ```
 
 You can now use SSL connection to Container.
