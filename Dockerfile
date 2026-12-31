@@ -79,6 +79,8 @@ RUN apt update && \
                     rrdtool \
                     apache2 \
                     locales \
+					rsyslog \
+                    rsyslog-mysql \
                     libmariadb3  
 
 # Set the locale
@@ -129,4 +131,5 @@ ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 # expose tcp port
 EXPOSE 80/tcp
 EXPOSE 443/tcp
+EXPOSE 514/udp
 EXPOSE 7070/tcp
