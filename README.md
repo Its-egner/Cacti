@@ -48,6 +48,24 @@ cp -r /var/www/html/cacti/rra/ /yourpath/Cacti/cacti_rra/
 mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
+### Update
+
+First backup your Passwords, inside the folder do:
+
+```bash
+git pull
+```
+
+Then
+
+```bash
+docker compose build
+```
+
+Finally update the Container
+```bash
+docker compose up -d
+```
 
 ### Install Syslog to Cacti
 
