@@ -73,7 +73,6 @@ You can now install the following Plugins easy with Script
 
 | Plugin | Used for |
 | --- | --- |
-| Plugin |	        Used for	|
 | THold	  |      Graph based Fault Management |
 | Syslog|	        Log based Fault Management |
 | MacTrack|	Device Tracking and notification |
