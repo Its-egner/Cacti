@@ -30,7 +30,8 @@ services:
     ports:
 #      - "7071:80"
 #      - "7072:443"
-      - "7070:7070" # HTTPS Coustom Port
+      - "514:514/udp" # Rsyslog Port
+      - "7070:7070/tcp" # HTTPS Coustom Port
     environment:
       CACTI_DB_HOST: ${HOST}
       CACTI_DB_NAME: ${DATABASE}
