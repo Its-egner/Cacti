@@ -53,6 +53,11 @@ echo -e "
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
+cat > /root/.vimrc <<'EOF'
+runtime defaults.vim
+set mouse=
+EOF
+
 chown -R 33:33 /var/www/html/cacti/rra
 chown -R 33:33 /var/www/html/cacti/plugins
 chown -R 33:33 /var/www/html/cacti/log
