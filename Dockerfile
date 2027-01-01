@@ -47,6 +47,7 @@ RUN apk upgrade --no-cache && \
 	net-snmp \
 	net-snmp-tools \
 	sudo \
+	bash \
 	iproute2 \
 	fping \
 	iputils-ping \
