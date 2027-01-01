@@ -50,9 +50,13 @@ echo -e "\$template cacti_syslog,\"INSERT INTO syslog_incoming (facility_id, pri
 echo -e "
 *.* >$CACTI_DB_HOST,$CACTI_DB_NAME,$CACTI_DB_USER,$CACTI_DB_PASS;cacti_syslog" >> /etc/rsyslog.d/cacti.conf
 
-
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
+
+cat > /root/.vimrc <<'EOF'
+runtime defaults.vim
+set mouse=
+EOF
 
 chown -R 33:33 /var/www/html/cacti/rra
 chown -R 33:33 /var/www/html/cacti/plugins
