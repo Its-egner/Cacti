@@ -85,36 +85,6 @@ docker exec -ti cacti_app bash /root/install-plugins.sh
 
 ### You can now use SSL connection to Container.
 
-### Update to Ubuntu 26
-
-Shutdown current Container
-
-```
-cd Cacti
-docker compose down
-cd ..
-```
-
-```
-mv Cacti/docker-compose.yml Cacti/docker-compose.bak
-mv Cacti Cacti-old
-git clone https://github.com/Its-egner/Cacti.git
-mv Cacti-old/cacti_db Cacti/
-mv Cacti-old/cacti_log Cacti/
-mv Cacti-old/cacti_plugins Cacti/
-mv Cacti-old/cacti_rra Cacti/
-
-Copy your Passwords from Cacti-old//docker-compose.bak to Cacti/docker-compose.yml
-cd Cacti
-```
-
-Edit docker-compose File, change Passwords! and bring Container up.
-```
-docker compose up -d
-```
-
-You can now use SSL connection to Container.
-
 Just edit this in docker-compose.yml
 
 ```bash
