@@ -47,6 +47,44 @@ mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
 
+### Update
+
+First backup your Passwords, inside the folder do:
+
+```bash
+git pull
+```
+
+Then
+
+```bash
+docker compose build
+```
+
+Finally update the Container
+```bash
+docker compose up -d
+```
+
+### Install Plugins to Cacti
+
+You can now install the following Plugins easy with Script
+
+| Plugin | Used for |
+| --- | --- |
+| THold	  |      Graph based Fault Management |
+| Syslog|	        Log based Fault Management |
+| MacTrack|	Device Tracking and notification |
+| Intropage|	Dashboarding of the main Cacti console page |
+| Router Configs|	Router backup and compare functions |
+
+```bash
+docker exec -ti cacti_app bash /root/install-plugins.sh
+```
+### Also you can upgrade Plugins if you just run the script again
+
+### You can now use SSL connection to Container.
+
 ### Update to Ubuntu 26
 
 Shutdown current Container
