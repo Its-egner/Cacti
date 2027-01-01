@@ -52,7 +52,6 @@ RUN apt update && \
                     wget \
 					unzip \
                     vim \
-					vim-tiny \
 					sudo \
                     snmp \
                     openssl \
