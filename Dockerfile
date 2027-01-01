@@ -113,7 +113,7 @@ RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/inc
 
 RUN cd /var/www/html/cacti && composer install && npm install
 
-COPY init-db.sh /var/www/html/init-db.sh
+COPY init-db.sh /root/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
 COPY bashrc /root/.bashrc
 COPY install-plugins.sh /root/install-plugins.sh
@@ -123,7 +123,7 @@ COPY supervisord.conf /etc/supervisord.conf
 COPY cacti-web.conf /etc/apache2/sites-available/000-default.conf
 
 
-RUN chmod 700 /var/www/html/init-db.sh /root/install-plugins.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.5 && \
+RUN chmod 700 /root/init-db.sh /root/install-plugins.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.5 && \
     a2enmod rewrite && a2enmod ssl && \
     chmod 644 /etc/apache2/sites-available/000-default.conf
 
