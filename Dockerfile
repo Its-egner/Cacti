@@ -76,6 +76,8 @@ RUN apt update && \
                     rrdtool \
                     apache2 \
                     locales \
+					rsyslog \
+                    rsyslog-mysql \
                     libmariadb3  
 
 # Set the locale
@@ -106,14 +108,14 @@ RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/inc
 COPY init-db.sh /var/www/html/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
 COPY bashrc /root/.bashrc
-#COPY install-plugins.sh /root/install-plugins.sh
+COPY install-plugins.sh /root/install-plugins.sh
 COPY timezone.sql  /var/www/html/cacti/timezone.sql
 COPY cacti-cron.conf  /etc/cron.d/cacti-poller
 COPY supervisord.conf /etc/supervisord.conf
 COPY cacti-web.conf /etc/apache2/sites-available/000-default.conf
 
 
-RUN chmod 700 /var/www/html/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.5 && \
+RUN chmod 700 /var/www/html/init-db.sh /root/install-plugins.sh && chmod a+x /root/cacti-init.sh && chmod 644 /var/www/html/cacti/timezone.sql && chmod 644 /etc/cron.d/cacti-poller && a2enmod php8.5 && \
     a2enmod rewrite && a2enmod ssl && \
     chmod 644 /etc/apache2/sites-available/000-default.conf
 
@@ -123,4 +125,5 @@ ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 # expose tcp port
 EXPOSE 80/tcp
 EXPOSE 443/tcp
+EXPOSE 514/udp
 EXPOSE 7070/tcp
