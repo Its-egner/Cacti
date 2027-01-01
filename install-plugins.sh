@@ -29,7 +29,7 @@ else
 		sed -i "s/username = 'cactiuser'/username = \'$CACTI_DB_USER\'/g" /var/www/html/cacti/plugins/syslog/config.php
 		sed -i "s/password = 'cactiuser'/password = \'$CACTI_DB_PASS\'/g" /var/www/html/cacti/plugins/syslog/config.php
 		echo ""
-		echo "You have to install and enable Syslog in GUI !"
+		echo "You have to install and enable Syslog in GUI ! - Configuration -> Plugins"
 		echo ""
 		#sudo -u www-data php /var/www/html/cacti/cli/plugin_manage.php --plugin=syslog --install --enable
 	fi
