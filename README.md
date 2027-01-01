@@ -31,7 +31,7 @@ Container will build and start
 
 Do Database initialisation and enter your MySql root Password from compose file
 ```
-docker exec -ti cacti_app bash /var/www/html/init-db.sh
+docker exec -ti cacti_app bash /root/init-db.sh
 ```
 visit cacti <your_IP>:7070/cacti
 
