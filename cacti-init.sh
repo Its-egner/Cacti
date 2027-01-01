@@ -37,6 +37,20 @@ memory_limit = 512M
 max_execution_time = 60
 " >> /etc/php/*/cli/php.ini
 
+echo -e '# UDP Syslog Server
+$ModLoad imudp
+$UDPServerRun 514
+
+# MariaDB Output Module
+$ModLoad ommysql
+
+# Cacti Syslog SQL Template
+' > /etc/rsyslog.d/cacti.conf
+echo -e "\$template cacti_syslog,\"INSERT INTO syslog_incoming (facility_id, priority_id, program, logtime, host, message) VALUES (%syslogfacility%, %syslogpriority%, '%programname%', '%timegenerated:::date-mysql%', '%HOSTNAME%', TRIM('%msg%'))\", SQL" >> /etc/rsyslog.d/cacti.conf
+echo -e "
+*.* >$CACTI_DB_HOST,$CACTI_DB_NAME,$CACTI_DB_USER,$CACTI_DB_PASS;cacti_syslog" >> /etc/rsyslog.d/cacti.conf
+
+
 echo -e "[client]
 skip-ssl = true" >> /root/.my.cnf
 
