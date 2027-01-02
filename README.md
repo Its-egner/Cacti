@@ -31,7 +31,7 @@ Container will build and start
 
 Do Database initialisation and enter your MySql root Password from compose file
 ```
-docker exec -ti cacti_app bash /root/init-db.sh
+docker exec -ti cacti_app ash /root/init-db.sh
 ```
 visit cacti <your_IP>:7070/cacti
 
@@ -80,7 +80,7 @@ You can now install the following Plugins easy with Script
 | Router Configs|	Router backup and compare functions |
 
 ```bash
-docker exec -ti cacti_app bash /root/install-plugins.sh
+docker exec -ti cacti_app ash /root/install-plugins.sh
 ```
 ### Also you can upgrade Plugins if you just run the script again
 
