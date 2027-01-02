@@ -36,6 +36,7 @@ ENV CACTI_DB_PASS=$CACTI_DB_PASS
 ENV CACTI_DB_NAME=$CACTI_DB_NAME
 
 ENV ENV=/root/.bashrc
+ENV MARIADB_TLS_DISABLE_PEER_VERIFICATION=1
 
 # update & install base packages
 RUN apk upgrade --no-cache && \
@@ -75,6 +76,11 @@ RUN apk upgrade --no-cache && \
 	php-simplexml \
 	php-gettext \
 	mariadb-connector-c \
+	rsyslog \
+	rsyslog-mysql \
+	rsyslog \
+	rsyslog-mysql \
+	perl \
 	apache2 \
 	apache2-ssl \
 	rrdtool
@@ -96,17 +102,19 @@ RUN chown -R www-data:www-data /var/www/html/cacti && cp /var/www/html/cacti/inc
 COPY init-db.sh /root/init-db.sh
 COPY cacti-init.sh /root/cacti-init.sh
 COPY bashrc /root/.bashrc
+COPY install-plugins.sh /root/install-plugins.sh
 COPY timezone.sql  /root/timezone.sql
 COPY supervisord.conf /etc/supervisord.conf
 COPY cacti-cron.conf  /etc/crontabs/root
 COPY cacti-web.conf /etc/apache2/conf.d/cacti-web.conf
 
 
-RUN chmod 700 /root/init-db.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql && chmod 644 /etc/apache2/conf.d/cacti-web.conf
+RUN chmod 700 /root/init-db.sh /root/install-plugins.sh && chmod a+x /root/cacti-init.sh && chmod 644 /root/timezone.sql && chmod 644 /etc/apache2/conf.d/cacti-web.conf
 
 ENTRYPOINT [ "/usr/bin/supervisord", "-c", "/etc/supervisord.conf" ]
 
 # expose tcp port
 EXPOSE 80/tcp
 EXPOSE 443/tcp
+EXPOSE 514/udp
 EXPOSE 7070/tcp
