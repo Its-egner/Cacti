@@ -19,7 +19,7 @@ Pre Built Images here: https://hub.docker.com/u/itsegner
 At first clone Repo and change Directory 
 
 ```bash
-git clone -b alpine-apache https://github.com/Its-egner/Cacti.git
+git clone -b develop https://github.com/Its-egner/Cacti.git
 cd Cacti
 ```
 
@@ -29,7 +29,7 @@ docker compose up -d
 ```
 Container will build and start
 
-Do Database initialisation with
+Do Database initialisation and enter your MySql root Password from compose file
 ```
 docker exec -ti cacti_app bash /root/init-db.sh
 ```
@@ -48,8 +48,43 @@ cp -r /var/www/html/cacti/rra/ /yourpath/Cacti/cacti_rra/
 mysqldump -u cactiuser -pyourpassword cacti > cacti.sql
 docker exec -i cacti_app mysql -u cacti -pyourpassword cacti < cacti.sql
 ```
+### Update
 
-You can now use SSL connection to Container.
+First backup your Passwords, inside the folder do:
+
+```bash
+git pull
+```
+
+Then
+
+```bash
+docker compose build
+```
+
+Finally update the Container
+```bash
+docker compose up -d
+```
+
+### Install Plugins to Cacti
+
+You can now install the following Plugins easy with Script
+
+| Plugin | Used for |
+| --- | --- |
+| THold	  |      Graph based Fault Management |
+| Syslog|	        Log based Fault Management |
+| MacTrack|	Device Tracking and notification |
+| Intropage|	Dashboarding of the main Cacti console page |
+| Router Configs|	Router backup and compare functions |
+
+```bash
+docker exec -ti cacti_app bash /root/install-plugins.sh
+```
+### Also you can upgrade Plugins if you just run the script again
+
+### You can now use SSL connection to Container.
 
 Just edit this in docker-compose.yml
 
